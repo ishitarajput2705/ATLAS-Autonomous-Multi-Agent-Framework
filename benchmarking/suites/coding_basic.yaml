@@ -1,0 +1,30 @@
+id: coding_basic
+version: 1
+capability: code_generation
+cases:
+  - id: add_two
+    prompt: >
+      Write a Python function named add(a, b) that returns the sum of a and b.
+      Output ONLY the function definition, no explanation, no markdown fences.
+    grader: python_assert
+    expected: "assert add(2, 3) == 5"
+    max_tokens: 128
+    timeout: 30
+
+  - id: is_even
+    prompt: >
+      Write a Python function named is_even(n) that returns True if n is even, else False.
+      Output ONLY the function definition, no explanation, no markdown fences.
+    grader: python_assert
+    expected: "assert is_even(4) is True and is_even(3) is False"
+    max_tokens: 128
+    timeout: 30
+
+  - id: reverse_string
+    prompt: >
+      Write a Python function named reverse_str(s) that returns the reversed string.
+      Output ONLY the function definition, no explanation, no markdown fences.
+    grader: python_assert
+    expected: "assert reverse_str('abc') == 'cba'"
+    max_tokens: 128
+    timeout: 30

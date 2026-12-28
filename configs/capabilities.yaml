@@ -1,0 +1,82 @@
+agents:
+  CodingAgent:
+    code_generation: 0.90
+    reasoning: 0.70
+    debugging: 0.80
+    tool_usage: 0.60
+
+  WritingAgent:
+    instruction_following: 0.90
+    clarity: 0.85
+    markdown: 0.80
+    creativity: 0.75
+    summarization: 0.70
+
+  ResearchAgent:
+    reasoning: 0.80
+    retrieval: 0.75
+    summarization: 0.85
+    analysis: 0.80
+    factuality: 0.85
+
+  MathAgent:
+    math: 0.95
+    reasoning: 0.85
+    analysis: 0.70
+
+  ReasoningAgent:
+    reasoning: 0.90
+    analysis: 0.85
+    instruction_following: 0.75
+
+  PlanningAgent:
+    planning: 0.90
+    reasoning: 0.85
+    structured_output: 0.80
+    instruction_following: 0.80
+
+# Controlled vocabulary the planner may emit in a subtask's
+# required_capabilities. Every name here must be declared on every routable
+# model in registry/models.yaml — an undeclared capability scores 0.0 in
+# router/scoring_engine.py and silently drags the whole task under
+# thresholds.yaml:min_capability_score. tests/test_capability_vocabulary.py
+# enforces that. Keep this list and prompts/planner_fewshot.md in sync.
+vocabulary:
+  - code_generation
+  - debugging
+  - math
+  - reasoning
+  - analysis
+  - summarization
+  - factuality
+  - instruction_following
+
+# Domain words a planner naturally reaches for ("architecture",
+# "security_analysis") are not capabilities any model declares. Map them onto
+# the vocabulary instead of inventing capabilities nothing supports.
+aliases:
+  architecture: [reasoning, analysis]
+  system_design: [reasoning, analysis]
+  design: [reasoning, analysis]
+  security: [analysis, reasoning]
+  security_analysis: [analysis, reasoning]
+  threat_modeling: [analysis, reasoning]
+  database_design: [reasoning, analysis]
+  data_modeling: [reasoning, analysis]
+  scalability: [reasoning, analysis]
+  performance_analysis: [analysis, reasoning]
+  failure_handling: [reasoning, analysis]
+  reliability: [reasoning, analysis]
+  risk_scoring: [analysis, reasoning]
+  planning: [reasoning, analysis]
+  api_implementation: [code_generation]
+  implementation: [code_generation]
+  coding: [code_generation]
+  code: [code_generation]
+  testing: [code_generation, debugging]
+  ml: [reasoning, analysis]
+  machine_learning: [reasoning, analysis]
+  research: [factuality, summarization]
+  documentation: [instruction_following, summarization]
+  writing: [instruction_following]
+  explanation: [instruction_following, summarization]

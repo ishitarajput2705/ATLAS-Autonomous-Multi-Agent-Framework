@@ -1,0 +1,54 @@
+# theta = floor on the BLENDED routing score (capability+cost+latency+history).
+# It cannot reject a poor capability match on its own: under the BALANCED
+# policy a free, fast local model already scores
+#   0.20*1.00 (cost) + 0.15*0.95 (latency) + 0.15*0.50 (history) = 0.4175
+# with a capability fit of exactly 0.00. theta stays a sanity floor.
+theta: 0.4
+
+# min_capability_score = floor on the capability term ALONE, which is what
+# actually gates "this model does not do what the task needs". Applies to
+# task routing (router/capability_router.py); role selection
+# (selection/role_resolver.py) uses its own per-role min_score_threshold.
+# Raise it to route harder tasks away from weak local models — a rejection
+# here is what triggers API escalation in core/graph.py:router_node.
+min_capability_score: 0.35
+
+history_weight: 0.3
+confidence_threshold: 0.7
+max_retries: 2
+critic_model: qwen-coder
+
+# Optimization stage (optimization/optimizer.py). A model whose task failed
+# outright or is still flagged after Reflection's regeneration attempts gets
+# an immediate task-routing cooldown via router/capability_router.py::mark_failed
+# for this many seconds — an instant circuit-breaker, complementing the
+# slower statistical success_rate_for_similar() history signal.
+task_cooldown_seconds: 600
+
+# core/executor.py output budget. A subtask's expected_tokens is clamped
+# into this range: the floor keeps a lowballed planner estimate from
+# truncating a real answer, the ceiling is the safety stop.
+min_output_tokens: 512
+max_output_tokens: 4096
+
+# core/planner.py budget for the plan JSON itself (not the answer). A
+# multi-part query decomposes into ~6-8 objects; at 512 the array was cut
+# mid-object and the whole plan was discarded, collapsing to the 1-subtask
+# fallback. Applies to both planner attempts.
+planner_max_tokens: 2048
+
+# Scoped execution policy for TASK routing only (core/graph.py:router_node,
+# core/graph.py:executor_node, execution/worker.py). local_only keeps subtask
+# execution on locally-hosted models and suppresses the API escalation paths
+# (router_node's NoSuitableModel retry, verifier_edge's low-confidence
+# escalation). It does NOT disable any provider globally and does NOT apply to
+# role selection — the META/CRITIC/VERIFIER roles keep their own candidacy
+# rules in configs/roles.yaml. Blank or absent = unconstrained.
+# Values: local_only | api_only | balanced | best_quality | lowest_cost | fastest
+#
+# best_quality: no local/cloud gate (local_only=api_only=False), capability
+# 0.80 / history 0.20, cost+latency zeroed — the strongest model wins whether
+# it is an Ollama model or a cloud API model. Path B (/query/parallel) also
+# passes allow_api=True so cloud models compete from the first wave, in
+# parallel with local ones.
+task_routing_policy: best_quality

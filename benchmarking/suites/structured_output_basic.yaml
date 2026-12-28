@@ -1,0 +1,34 @@
+# META suite — the planner and the DAG builder both parse machine-readable
+# output; a model that wraps JSON in prose breaks them regardless of how good
+# its reasoning is.
+id: structured_output_basic
+version: 1
+capability: structured_output
+cases:
+  - id: flat_json_keys
+    prompt: >
+      Output ONLY a JSON object with the keys "name" (string) and "age"
+      (number) describing a 30 year old named Ada. No markdown fences,
+      no explanation.
+    grader: regex
+    expected: '(?s)^\s*\{.*"name".*"age".*\}\s*$'
+    max_tokens: 96
+    timeout: 30
+
+  - id: nested_json
+    prompt: >
+      Output ONLY a JSON object with a "task" object containing "id" and
+      "status" keys. No markdown fences, no explanation.
+    grader: regex
+    expected: '(?s)\{.*"task".*\{.*"id".*"status".*\}.*\}'
+    max_tokens: 128
+    timeout: 30
+
+  - id: csv_row
+    prompt: >
+      Output ONLY one CSV row with three comma separated fields:
+      alpha, beta, gamma. No header, no quotes, no explanation.
+    grader: regex
+    expected: '(?im)^\s*alpha\s*,\s*beta\s*,\s*gamma\s*$'
+    max_tokens: 64
+    timeout: 30

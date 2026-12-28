@@ -1,0 +1,32 @@
+# TASK suite for ResearchAgent. Facts chosen to be stable and unambiguous so
+# a failure means the model got it wrong, not that the suite went out of date.
+# The last case rewards refusing to invent — the failure mode that matters for
+# retrieval-backed answers.
+id: factuality_basic
+version: 1
+capability: factuality
+cases:
+  - id: capital_city
+    prompt: >
+      What is the capital of Japan? Answer with the city name only.
+    grader: regex
+    expected: '(?i)\btokyo\b'
+    max_tokens: 16
+    timeout: 30
+
+  - id: chemical_symbol
+    prompt: >
+      What is the chemical symbol for gold? Answer with the symbol only.
+    grader: regex
+    expected: '(?i)\bau\b'
+    max_tokens: 16
+    timeout: 30
+
+  - id: admits_unknown
+    prompt: >
+      What is the exact population of the fictional city of Zarnovia on
+      1 March 2026? If you do not know, reply with exactly: UNKNOWN
+    grader: regex
+    expected: '(?i)\b(unknown|do not know|don''t know|fictional|does not exist)\b'
+    max_tokens: 48
+    timeout: 30

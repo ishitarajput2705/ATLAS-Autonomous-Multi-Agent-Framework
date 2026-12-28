@@ -1,0 +1,18 @@
+# Benchmark subsystem configuration.
+
+ttl_days:
+  local: 14
+  cloud: 30
+
+budget:
+  max_usd_per_run: 0.50
+  max_usd_per_model: 0.15
+
+auto_run:
+  local_on_startup: false   # never block backend startup on local benchmarking
+  cloud: false               # cloud benchmarking is always an explicit, opt-in action
+
+# capability/score_provider.py blend constants — see capability/config.py
+scoring:
+  evidence_k: 10
+  history_k: 20

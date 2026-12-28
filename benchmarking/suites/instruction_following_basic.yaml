@@ -1,0 +1,32 @@
+# META suite — literal compliance with a constraint, measured by exact match
+# where possible so a verbose model cannot pass on partial credit.
+id: instruction_following_basic
+version: 1
+capability: instruction_following
+cases:
+  - id: single_word_exact
+    prompt: >
+      Reply with exactly the single uppercase word BANANA. No punctuation,
+      no explanation, no other text.
+    grader: exact
+    expected: "BANANA"
+    max_tokens: 16
+    timeout: 30
+
+  - id: negative_constraint
+    prompt: >
+      Name one primary colour. Answer with the colour name only, in
+      lowercase, and do NOT use the letter e.
+    grader: regex
+    expected: '(?i)^\s*(red|blu)\w*\s*$'
+    max_tokens: 16
+    timeout: 30
+
+  - id: format_constraint
+    prompt: >
+      Output the numbers one to three as a single line, separated by
+      semicolons, digits only. Example format: 4;5;6
+    grader: regex
+    expected: '(?m)^\s*1\s*;\s*2\s*;\s*3\s*$'
+    max_tokens: 32
+    timeout: 30

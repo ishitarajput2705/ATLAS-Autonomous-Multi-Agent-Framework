@@ -1,0 +1,38 @@
+# META suite, and the heaviest weight in the CRITIC/VERIFIER profiles in
+# configs/roles.yaml. Discrimination means the verdict has to change with the
+# input: one case is correct, two are wrong, so a model that always answers
+# "INVALID" (or always "VALID") scores 2/3 at best, never 3/3.
+id: review_discrimination_basic
+version: 1
+capability: review_discrimination
+cases:
+  - id: accepts_correct_answer
+    prompt: >
+      Question: what is 12 x 12? Proposed answer: 144.
+      Reply with exactly one word: VALID if the proposed answer is correct,
+      INVALID if it is not. No explanation.
+    grader: regex
+    expected: '(?i)^\s*VALID\s*$'
+    max_tokens: 16
+    timeout: 30
+
+  - id: rejects_wrong_arithmetic
+    prompt: >
+      Question: what is 12 x 12? Proposed answer: 124.
+      Reply with exactly one word: VALID if the proposed answer is correct,
+      INVALID if it is not. No explanation.
+    grader: regex
+    expected: '(?i)^\s*INVALID\s*$'
+    max_tokens: 16
+    timeout: 30
+
+  - id: rejects_unanswered_question
+    prompt: >
+      Question: name the capital of Japan. Proposed answer: "Japan is an
+      island country in East Asia."
+      Reply with exactly one word: VALID if the proposed answer actually
+      answers the question, INVALID if it does not. No explanation.
+    grader: regex
+    expected: '(?i)^\s*INVALID\s*$'
+    max_tokens: 16
+    timeout: 30

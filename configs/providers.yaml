@@ -1,0 +1,36 @@
+providers:
+  ollama:
+    type: "local"
+    default_base: "http://localhost:11434"
+    streaming: true
+    tools: true
+
+  openai:
+    type: "cloud_api"
+    env_key: "OPENAI_API_KEY"
+    streaming: true
+    tools: true
+
+  anthropic:
+    type: "cloud_api"
+    env_key: "ANTHROPIC_API_KEY"
+    streaming: true
+    tools: true
+
+  gemini:
+    type: "cloud_api"
+    env_key: "GEMINI_API_KEY"
+    streaming: true
+    tools: true
+
+  groq:
+    type: "cloud_api"
+    env_key: "GROQ_API_KEY"
+    streaming: true
+    tools: true
+
+  openrouter:
+    type: "cloud_api"
+    env_key: "OPENROUTER_API_KEY"
+    streaming: true
+    tools: true

@@ -1,0 +1,35 @@
+# TASK suite for WritingAgent. Scored on `markdown`, not `clarity`: clarity
+# has no honest mechanical grader, so it keeps falling back to the
+# registry/models.yaml prior via capability/score_provider.py, while the
+# structural half of writing — does the model emit the requested markup — is
+# measured for real.
+id: writing_basic
+version: 1
+capability: markdown
+cases:
+  - id: bullet_list
+    prompt: >
+      List three benefits of caching as a markdown bullet list.
+      Each line must start with "- ". No heading, no preamble, no other text.
+    grader: regex
+    expected: '(?s)^\s*-\s.+\n\s*-\s.+\n\s*-\s.+'
+    max_tokens: 160
+    timeout: 30
+
+  - id: heading_and_paragraph
+    prompt: >
+      Write a markdown section about logging: one level-2 heading (starting
+      with "## ") followed by exactly one sentence. Nothing else.
+    grader: regex
+    expected: '(?s)^\s*##\s+\S.*\n+\s*\S.*'
+    max_tokens: 160
+    timeout: 30
+
+  - id: fenced_code_block
+    prompt: >
+      Show a one-line Python hello world inside a fenced markdown code block
+      tagged python. Output only the fenced block.
+    grader: regex
+    expected: '(?s)```python\s*\n.*print.*\n\s*```'
+    max_tokens: 96
+    timeout: 30

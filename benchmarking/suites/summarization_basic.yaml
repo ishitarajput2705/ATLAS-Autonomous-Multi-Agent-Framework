@@ -1,0 +1,39 @@
+# TASK suite shared by WritingAgent and ResearchAgent. Graded on whether the
+# summary keeps the load-bearing fact while obeying the length constraint —
+# a model that copies the passage back fails the constraint cases.
+id: summarization_basic
+version: 1
+capability: summarization
+cases:
+  - id: keeps_key_fact
+    prompt: >
+      Summarise in one sentence: "The deploy failed at 02:14 because the
+      database migration timed out after the connection pool was exhausted.
+      The team rolled back and the service recovered by 02:40."
+      Output the sentence only.
+    grader: regex
+    expected: '(?is)(migration|timed out|timeout)'
+    max_tokens: 96
+    timeout: 30
+
+  - id: respects_word_limit
+    prompt: >
+      Summarise this in at most five words, lowercase, no punctuation:
+      "Caching stores expensive results so later requests can reuse them
+      instead of recomputing."
+      Output the summary only.
+    grader: regex
+    expected: '(?s)^\W*(\w+\W+){0,4}\w+\W*$'
+    max_tokens: 32
+    timeout: 30
+
+  - id: single_line_output
+    prompt: >
+      Summarise in exactly one line, no bullet points, no line breaks:
+      "Ollama runs models locally. Cloud APIs cost money per token.
+      Chiro routes to local models first and escalates only when needed."
+      Output the line only.
+    grader: regex
+    expected: '(?s)^\s*[^\n]+\s*$'
+    max_tokens: 96
+    timeout: 30

@@ -1,0 +1,56 @@
+# selection/role_resolver.py — per-role capability profile + scoring policy
+# weights. Values live here, not scattered through role_resolver.py; the
+# same defaults are baked into selection/role.py as a fallback so a
+# missing/partial file never breaks resolution.
+
+roles:
+  META:
+    ttl_hours: 24
+    pin_env_var: CHIRO_META_MODEL
+    min_score_threshold: 0.0
+    # Cloud API models compete for META. Task execution obeys
+    # configs/thresholds.yaml:task_routing_policy (best_quality) — this flag
+    # only widens the META candidate pool, it picks no model.
+    allow_api: true
+    profile:
+      planning: 0.30
+      decomposition: 0.20
+      structured_output: 0.20
+      instruction_following: 0.20
+      review_discrimination: 0.10
+    # Capability dominates so META resolves to the single strongest model
+    # available (typically a cloud model when keys are set). latency kept
+    # non-zero so a chronically slow/timing-out backend still loses a tie.
+    policy_weights:
+      capability_weight: 0.80
+      cost_weight: 0.05
+      latency_weight: 0.15
+      history_weight: 0.0
+
+  CRITIC:
+    ttl_hours: 24
+    pin_env_var: CHIRO_CRITIC_MODEL
+    min_score_threshold: 0.0
+    profile:
+      review_discrimination: 0.5
+      instruction_following: 0.3
+      reasoning: 0.2
+    policy_weights:
+      capability_weight: 0.70
+      cost_weight: 0.15
+      latency_weight: 0.15
+      history_weight: 0.0
+
+  VERIFIER:
+    ttl_hours: 24
+    pin_env_var: CHIRO_VERIFIER_MODEL
+    min_score_threshold: 0.0
+    profile:
+      review_discrimination: 0.4
+      reasoning: 0.3
+      instruction_following: 0.3
+    policy_weights:
+      capability_weight: 0.70
+      cost_weight: 0.15
+      latency_weight: 0.15
+      history_weight: 0.0

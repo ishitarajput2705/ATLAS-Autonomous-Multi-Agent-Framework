@@ -1,0 +1,35 @@
+# META suite — can the model split one request into separately executable
+# subtasks, in the shape core/planner.py expects to parse.
+id: decomposition_basic
+version: 1
+capability: decomposition
+cases:
+  - id: three_subtasks
+    prompt: >
+      Break "build and publish a CLI tool" into exactly three subtasks.
+      Output one subtask per line, each line starting with "- ".
+      No preamble, no numbering, no other text.
+    grader: regex
+    expected: '(?s)^\s*-\s.+\n\s*-\s.+\n\s*-\s.+'
+    max_tokens: 160
+    timeout: 30
+
+  - id: single_atomic_task
+    prompt: >
+      Break "rename the variable x to y in one file" into subtasks.
+      Output one subtask per line starting with "- ". This task is atomic,
+      so output exactly one line.
+    grader: regex
+    expected: '(?s)^\s*-\s[^\n]+\s*$'
+    max_tokens: 96
+    timeout: 30
+
+  - id: json_subtask_list
+    prompt: >
+      Split "collect data then chart it" into subtasks. Output ONLY a JSON
+      array of objects, each with the keys "id" and "description".
+      No markdown fences, no explanation.
+    grader: regex
+    expected: '(?s)\[.*"id".*"description".*\]'
+    max_tokens: 200
+    timeout: 30

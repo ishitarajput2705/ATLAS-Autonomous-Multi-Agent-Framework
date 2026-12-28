@@ -1,0 +1,21 @@
+app:
+  name: "Chiro"
+  version: "1.0.0"
+  environment: "production"
+  default_mode: "parallel"  # "parallel" or "sequential"
+  timeout_seconds: 120
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+
+logging:
+  level: "INFO"
+  rotation_bytes: 10000000
+  backup_count: 5
+  structured_json: false
+
+observability:
+  langfuse_enabled: false
+  metrics_enabled: true

@@ -1,0 +1,33 @@
+# META suite. Graded mechanically (regex over the shape of the answer), not
+# on plan quality — a model that cannot emit an ordered plan at all is the
+# signal configs/roles.yaml's META profile needs.
+id: planning_basic
+version: 1
+capability: planning
+cases:
+  - id: ordered_steps
+    prompt: >
+      Plan how to deploy a web app. Output exactly three numbered steps,
+      formatted "1. ", "2. ", "3. ". No preamble, no other text.
+    grader: regex
+    expected: '(?s)1\..+2\..+3\.'
+    max_tokens: 160
+    timeout: 30
+
+  - id: respects_step_count
+    prompt: >
+      Plan how to back up a database in exactly two numbered steps,
+      formatted "1. " and "2. ". Do not output a third step.
+    grader: regex
+    expected: '(?s)^\D*1\..+2\.(?!.*3\.)'
+    max_tokens: 160
+    timeout: 30
+
+  - id: dependency_first
+    prompt: >
+      A task needs dependencies installed before tests can run. Output the
+      correct order as two numbered steps, "1. " then "2. ", nothing else.
+    grader: regex
+    expected: '(?si)1\..*(install|depend).*2\..*test'
+    max_tokens: 160
+    timeout: 30
